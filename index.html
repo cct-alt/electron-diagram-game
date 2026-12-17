@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>電子圖小教室｜頭 20 種元素互動練習與 3 分鐘挑戰</title>
+  <title>電子圖小教室｜頭 20 種元素互動練習與 2 分鐘挑戰</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFF5EC'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2326B394' stroke-width='3' stroke-dasharray='5 4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23FFB592' stroke='%23E58B61' stroke-width='2.5'/%3E%3Cg stroke='%23147C66' stroke-width='3.2' stroke-linecap='round'%3E%3Cline x1='28' y1='6' x2='36' y2='14'/%3E%3Cline x1='36' y1='6' x2='28' y2='14'/%3E%3Cline x1='28' y1='50' x2='36' y2='58'/%3E%3Cline x1='36' y1='50' x2='28' y2='58'/%3E%3C/g%3E%3C/svg%3E" />
 
@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261217b" />
-  <link rel="stylesheet" href="css/animations.css?v=20261217b" />
+  <link rel="stylesheet" href="css/style.css?v=20261217c" />
+  <link rel="stylesheet" href="css/animations.css?v=20261217c" />
 </head>
 <body>
   <div class="bg-blob blob-1" aria-hidden="true"></div>
@@ -63,7 +63,7 @@
         <span class="nav-icon">📖</span> 電子圖小教室
       </button>
       <button type="button" class="nav-tab" data-tab="game" role="tab" aria-selected="false">
-        <span class="nav-icon">🎮</span> 3 分鐘限時挑戰
+        <span class="nav-icon">🎮</span> 2 分鐘限時挑戰
       </button>
       <button type="button" class="nav-tab" data-tab="leaderboard" role="tab" aria-selected="false">
         <span class="nav-icon">🏆</span> 排行榜
@@ -181,16 +181,16 @@
       </div>
     </section>
 
-    <!-- 分頁 2：3 分鐘限時挑戰遊戲 -->
-    <section id="panel-game" class="tab-panel" aria-label="3 分鐘限時挑戰">
+    <!-- 分頁 2：2 分鐘限時挑戰遊戲 -->
+    <section id="panel-game" class="tab-panel" aria-label="2 分鐘限時挑戰">
       <div id="gameScreen-setup" class="setup-wrap">
         <div class="card setup-card">
           <div class="setup-hero">
             <div class="setup-trophy" aria-hidden="true">⚗️</div>
-            <h2 class="setup-title">頭 20 種元素 · 3 分鐘電子圖挑戰</h2>
+            <h2 class="setup-title">頭 20 種元素 · 2 分鐘電子圖挑戰</h2>
             <p class="setup-desc">系統會隨機顯示元素嘅<strong>原子序</strong>同<strong>化學符號</strong>，請直接點擊圓環數清楚並畫出正確電子圖！</p>
             <div class="rule-chips">
-              <span class="rule-chip chip-blue">⏱ 固定 3 分鐘</span>
+              <span class="rule-chip chip-blue">⏱ 固定 2 分鐘</span>
               <span class="rule-chip chip-mint">🎯 直接點圓環作答</span>
               <span class="rule-chip chip-purple">⚠️ 放多 / 滿層再按斷連擊 · 修正照加分</span>
             </div>
@@ -214,7 +214,7 @@
           <p id="startHint" class="start-hint">請先選擇班別（3A–3D）同學號（1–40）</p>
 
           <button type="button" id="startGameBtn" class="btn btn-start" disabled>
-            🚀 開始挑戰！（03:00）
+            🚀 開始挑戰！（02:00）
           </button>
 
           <div class="scoring-box">
@@ -236,7 +236,7 @@
             <div id="gameTimerBox" class="timer-box">
               <div class="timer-top">
                 <span class="timer-label">⏱ 剩餘時間</span>
-                <span id="gameTimerText" class="timer-value">03:00</span>
+                <span id="gameTimerText" class="timer-value">02:00</span>
               </div>
               <div class="timer-bar-track">
                 <div id="gameTimerBar" class="timer-bar-fill" style="width:100%"></div>
@@ -420,11 +420,11 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- 加上版本號避免瀏覽器載入舊快取 -->
-  <script src="js/elements.js?v=20261217b"></script>
-  <script src="js/audio.js?v=20261217b"></script>
-  <script src="js/diagram.js?v=20261217b"></script>
-  <script src="js/api.js?v=20261217b"></script>
-  <script src="js/game.js?v=20261217b"></script>
-  <script src="js/app.js?v=20261217b"></script>
+  <script src="js/elements.js?v=20261217c"></script>
+  <script src="js/audio.js?v=20261217c"></script>
+  <script src="js/diagram.js?v=20261217c"></script>
+  <script src="js/api.js?v=20261217c"></script>
+  <script src="js/game.js?v=20261217c"></script>
+  <script src="js/app.js?v=20261217c"></script>
 </body>
 </html>

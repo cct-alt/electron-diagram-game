@@ -2,7 +2,7 @@
  * app.js
  * 整合三個主要分頁：
  *   1. 電子圖小教室（點選元素預設空白試畫＋逐步動畫示範＋解答查看）
- *   2. 3 分鐘限時挑戰（直接點擊圓環作答、放多電子或放滿再按斷連擊、修正答對照常加分並觸發答對特效）
+ *   2. 2 分鐘限時挑戰（直接點擊圓環作答、放多電子或放滿再按斷連擊、修正答對照常加分並觸發答對特效）
  *   3. 排行榜（全級頭 10 ＋ 分班 3A–3D 頭 10）
  */
 
@@ -497,7 +497,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================
-  // 分頁 2：3 分鐘限時挑戰遊戲
+  // 分頁 2：2 分鐘限時挑戰遊戲
   // =========================================================
   function populateStudentDropdowns() {
     const clsSelect = $('#classSelect');
@@ -586,7 +586,7 @@ document.addEventListener('DOMContentLoaded', () => {
       $('#gameTimerBar').style.width = `${pct}%`;
 
       const timerWrap = $('#gameTimerBox');
-      timerWrap.classList.toggle('is-warn', timeLeft <= 45 && timeLeft > 15);
+      timerWrap.classList.toggle('is-warn', timeLeft <= 30 && timeLeft > 15);
       timerWrap.classList.toggle('is-urgent', timeLeft <= 15);
     },
 
@@ -689,7 +689,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async onFinish({ isTimeUp, record, wrongItems }) {
       showGameScreen('result');
-      launchConfetti(record.score >= 80 ? 34 : 18);
+      launchConfetti(record.score >= 60 ? 34 : 18);
 
       $('#resHeadline').textContent = isTimeUp ? '⏰ 時間到！挑戰完成！' : '🏁 已提早交卷！';
       $('#resStudent').textContent = `${record.className} 班 · ${padNo(record.studentNo)} 號`;
@@ -699,9 +699,9 @@ document.addEventListener('DOMContentLoaded', () => {
       $('#resMaxStreak').textContent = String(record.maxStreak);
 
       let badge = '🌱 繼續加油，多練幾次就會越畫越快！';
-      if (record.score >= 160) badge = '👑 電子圖大師！速度同準確度都超晒班！';
-      else if (record.score >= 110) badge = '🌟 表現超卓！你已經好熟頭 20 種元素！';
-      else if (record.score >= 60) badge = '👍 做得好！記住 2, 8, 8, 2 仲可以再突破！';
+      if (record.score >= 110) badge = '👑 電子圖大師！速度同準確度都超晒班！';
+      else if (record.score >= 75) badge = '🌟 表現超卓！你已經好熟頭 20 種元素！';
+      else if (record.score >= 40) badge = '👍 做得好！記住 2, 8, 8, 2 仲可以再突破！';
       $('#resPraiseText').textContent = badge;
 
       const reviewWrap = $('#resWrongReview');

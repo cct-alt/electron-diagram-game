@@ -1,10 +1,10 @@
 /**
  * game.js
- * 固定 3 分鐘限時挑戰（頭 20 種元素隨機洗牌循環）
+ * 固定 2 分鐘限時挑戰（頭 20 種元素隨機洗牌循環）
  * 支援：班別 3A-3D / 學號 1-40、放多電子或放滿再按即時中斷連擊、修正答對照常加分並觸發答對特效
  */
 
-const GAME_DURATION_SEC = 180; // 固定 3 分鐘
+const GAME_DURATION_SEC = 120; // 固定 2 分鐘
 
 class TimedGameController {
   constructor(diagram, callbacks = {}) {
