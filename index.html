@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>電子圖小教室｜頭 20 種元素互動練習與 3 分鐘挑戰</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFF5EC'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2326B394' stroke-width='3' stroke-dasharray='5 4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23FFB592' stroke='%23E58B61' stroke-width='2.5'/%3E%3Cg stroke='%23147C66' stroke-width='3.2' stroke-linecap='round'%3E%3Cline x1='28' y1='6' x2='36' y2='14'/%3E%3Cline x1='36' y1='6' x2='28' y2='14'/%3E%3Cline x1='28' y1='50' x2='36' y2='58'/%3E%3Cline x1='36' y1='50' x2='28' y2='58'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css?v=20261217b" />
+  <link rel="stylesheet" href="css/animations.css?v=20261217b" />
+</head>
+<body>
+  <div class="bg-blob blob-1" aria-hidden="true"></div>
+  <div class="bg-blob blob-2" aria-hidden="true"></div>
+  <div class="bg-blob blob-3" aria-hidden="true"></div>
+
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="38" height="38">
+            <circle cx="24" cy="24" r="19" fill="none" stroke="#26B394" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <circle cx="24" cy="24" r="12" fill="none" stroke="#3B8EEA" stroke-width="2.2"/>
+            <circle cx="24" cy="24" r="6.5" fill="#FFC3A0" stroke="#EB8F65" stroke-width="1.8"/>
+            <g stroke="#147C66" stroke-width="2.4" stroke-linecap="round">
+              <line x1="21.5" y1="2.5" x2="26.5" y2="7.5"/>
+              <line x1="26.5" y1="2.5" x2="21.5" y2="7.5"/>
+              <line x1="21.5" y1="40.5" x2="26.5" y2="45.5"/>
+              <line x1="26.5" y1="40.5" x2="21.5" y2="45.5"/>
+            </g>
+            <g stroke="#1D64B8" stroke-width="2.2" stroke-linecap="round">
+              <line x1="9.8" y1="21.8" x2="14.2" y2="26.2"/>
+              <line x1="14.2" y1="21.8" x2="9.8" y2="26.2"/>
+              <line x1="33.8" y1="21.8" x2="38.2" y2="26.2"/>
+              <line x1="38.2" y1="21.8" x2="33.8" y2="26.2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">電子圖小教室</h1>
+          <p class="brand-sub">頭 20 種元素（H–Ca）· 排佈口訣 2, 8, 8, 2</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="sheetStatusBadge" class="status-pill status-demo">示範預覽模式</span>
+        <button type="button" id="retryUploadBtn" class="mini-pill-btn is-hidden">重試補傳</button>
+        <button type="button" id="soundToggleBtn" class="sound-btn" aria-pressed="true" title="開關音效">
+          🔊 <span class="hide-xs">音效</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" role="tablist" aria-label="主要功能選單">
+      <button type="button" class="nav-tab is-active" data-tab="learn" role="tab" aria-selected="true">
+        <span class="nav-icon">📖</span> 電子圖小教室
+      </button>
+      <button type="button" class="nav-tab" data-tab="game" role="tab" aria-selected="false">
+        <span class="nav-icon">🎮</span> 3 分鐘限時挑戰
+      </button>
+      <button type="button" class="nav-tab" data-tab="leaderboard" role="tab" aria-selected="false">
+        <span class="nav-icon">🏆</span> 排行榜
+      </button>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <!-- 分頁 1：電子圖小教室 -->
+    <section id="panel-learn" class="tab-panel is-active" aria-label="電子圖小教室">
+      <div class="rule-strip">
+        <div class="rule-item">
+          <span class="rule-num r1">1</span>
+          <div><strong>排佈口訣 2, 8, 8, 2</strong><small>頭 20 種元素由最內層開始填</small></div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num r2">2</span>
+          <div><strong>先單放「上右下左」</strong><small>第 2、3、4 層先填滿四個方位</small></div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num r3">3</span>
+          <div><strong>滿 4 粒再兩兩成對</strong><small>用交叉「×」代表電子</small></div>
+        </div>
+      </div>
+
+      <details class="shell3-explainer" open>
+        <summary class="shell3-explainer-summary">
+          <span class="shell3-badge">🤔 疑問小百科</span>
+          <span class="shell3-question">點解第 3 層明明最多可放 18 粒電子，但頭 20 種元素只放 8 粒？</span>
+          <span class="shell3-toggle-hint">收合／展開</span>
+        </summary>
+        <div class="shell3-explainer-body">
+          <p>
+            第 3 層理論上最多可以容納 <strong>18 粒</strong>電子，但原子排電子時會追求穩定：
+            當第 3 層放滿 <strong>8 粒</strong>電子時，就會先達到類似貴氣體的<strong>「八隅體穩定狀態」</strong>。
+            因此喺頭 20 種元素入面（去到第 19 號<strong>鉀 K</strong> 同第 20 號<strong>鈣 Ca</strong>），多出嚟嘅電子會<strong>優先填入第 4 層</strong>（排成 <code>2, 8, 8, 1</code> 同 <code>2, 8, 8, 2</code>），而唔會急住繼續塞入第 3 層！
+          </p>
+        </div>
+      </details>
+
+      <div class="card picker-card">
+        <div class="card-head-row">
+          <h2 class="section-title">選擇元素（原子序 1–20）</h2>
+          <div class="legend-cats">
+            <span class="legend-dot cat-metal">金屬</span>
+            <span class="legend-dot cat-metalloid">類金屬</span>
+            <span class="legend-dot cat-nonmetal">非金屬</span>
+            <span class="legend-dot cat-noble">貴氣體</span>
+          </div>
+        </div>
+        <div id="elementPicker" class="element-picker"></div>
+      </div>
+
+      <div class="stage-grid">
+        <div class="card diagram-card">
+          <div class="diagram-top-bar">
+            <span id="learnModeBadge" class="mode-badge mode-practice">練習模式：動手試畫</span>
+            <div class="placed-summary">
+              已放電子：<strong id="learnPlacedCount">0 粒</strong>
+              <span class="divider-dot">·</span>
+              排佈：<strong id="learnConfigPreview">0</strong>
+            </div>
+          </div>
+
+          <div id="learnDiagramContainer" class="diagram-wrap"></div>
+
+          <div id="learnDemoCaption" class="demo-caption is-hidden" aria-live="polite"></div>
+
+          <div class="diagram-action-bar">
+            <button type="button" id="learnDemoBtn" class="btn btn-primary">▶ 逐步示範排電子</button>
+            <button type="button" id="learnPracticeBtn" class="btn btn-soft-mint is-hidden">✏️ 重新試畫</button>
+            <button type="button" id="learnCheckBtn" class="btn btn-accent">✓ 檢查答案</button>
+            <button type="button" id="learnShowAnsBtn" class="btn btn-soft">👀 顯示答案</button>
+            <button type="button" id="learnClearBtn" class="btn btn-ghost">↺ 清空</button>
+          </div>
+
+          <div id="learnPracticeFeedback" class="practice-feedback is-hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card element-info-card">
+            <div class="el-info-header">
+              <div class="el-big-badge">
+                <span id="learnAtomicNum" class="atomic-pill">原子序 6</span>
+                <div class="el-title-line">
+                  <span id="learnSymbolTitle" class="el-symbol-xl">C</span>
+                  <div>
+                    <div id="learnNameZh" class="el-name-zh">碳</div>
+                    <div id="learnNameEn" class="el-name-en">Carbon</div>
+                  </div>
+                </div>
+              </div>
+              <span id="learnCategoryBadge" class="category-badge cat-nonmetal">非金屬</span>
+            </div>
+
+            <div id="learnConfigBox" class="config-box is-blurred">
+              <div class="config-box-label">正確電子排佈（由內而外）</div>
+              <div id="learnConfigPills" class="config-pills"></div>
+            </div>
+
+            <div class="fact-bubble">
+              <span class="fact-icon" aria-hidden="true">💡</span>
+              <p id="learnFactText">鉛筆芯入面嘅石墨同閃閃發光嘅鑽石，其實都係由碳原子組成！</p>
+            </div>
+          </div>
+
+          <div class="card controls-card">
+            <div class="controls-head">
+              <h3 class="controls-title">電子層微調（點圓環或加減掣）</h3>
+              <span class="controls-sub">點 × 可移除</span>
+            </div>
+            <div id="learnShellControls" class="shell-controls"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 2：3 分鐘限時挑戰遊戲 -->
+    <section id="panel-game" class="tab-panel" aria-label="3 分鐘限時挑戰">
+      <div id="gameScreen-setup" class="setup-wrap">
+        <div class="card setup-card">
+          <div class="setup-hero">
+            <div class="setup-trophy" aria-hidden="true">⚗️</div>
+            <h2 class="setup-title">頭 20 種元素 · 3 分鐘電子圖挑戰</h2>
+            <p class="setup-desc">系統會隨機顯示元素嘅<strong>原子序</strong>同<strong>化學符號</strong>，請直接點擊圓環數清楚並畫出正確電子圖！</p>
+            <div class="rule-chips">
+              <span class="rule-chip chip-blue">⏱ 固定 3 分鐘</span>
+              <span class="rule-chip chip-mint">🎯 直接點圓環作答</span>
+              <span class="rule-chip chip-purple">⚠️ 放多 / 滿層再按斷連擊 · 修正照加分</span>
+            </div>
+          </div>
+
+          <div class="student-form">
+            <div class="form-field">
+              <label for="classSelect">班別</label>
+              <select id="classSelect" class="pretty-select">
+                <option value="">請選擇班別</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="studentNoSelect">學號</label>
+              <select id="studentNoSelect" class="pretty-select">
+                <option value="">請選擇學號</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="startHint" class="start-hint">請先選擇班別（3A–3D）同學號（1–40）</p>
+
+          <button type="button" id="startGameBtn" class="btn btn-start" disabled>
+            🚀 開始挑戰！（03:00）
+          </button>
+
+          <div class="scoring-box">
+            <div class="scoring-title">計分及規則</div>
+            <div class="scoring-grid">
+              <div class="score-rule"><span class="sr-val">+10 分</span><small>原子序 1–10</small></div>
+              <div class="score-rule"><span class="sr-val">+15 分</span><small>原子序 11–20</small></div>
+              <div class="score-rule"><span class="sr-val">+2 ~ +10</span><small>連擊 Combo 加分</small></div>
+              <div class="score-rule"><span class="sr-val">放多/滿層再按</span><small>中斷連擊，修正照加分</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="gameScreen-playing" class="is-hidden">
+        <div class="card game-hud">
+          <div class="hud-left">
+            <span id="gameStudentBadge" class="student-badge">3A · 01號</span>
+            <div id="gameTimerBox" class="timer-box">
+              <div class="timer-top">
+                <span class="timer-label">⏱ 剩餘時間</span>
+                <span id="gameTimerText" class="timer-value">03:00</span>
+              </div>
+              <div class="timer-bar-track">
+                <div id="gameTimerBar" class="timer-bar-fill" style="width:100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-stats">
+            <div class="hud-stat">
+              <small>得分</small>
+              <strong id="gameScoreVal">0</strong>
+            </div>
+            <div id="gameStreakBox" class="hud-stat hud-streak">
+              <small>連擊</small>
+              <strong id="gameStreakVal">0</strong>
+            </div>
+            <div class="hud-stat">
+              <small>對 / 題</small>
+              <strong id="gameCorrectVal">0/0</strong>
+            </div>
+            <button type="button" id="gameEndEarlyBtn" class="btn btn-end-early">提早交卷</button>
+          </div>
+        </div>
+
+        <div class="game-stage-single">
+          <div id="gameStageCard" class="card diagram-card game-stage-card">
+            <div class="question-banner">
+              <div class="q-atomic-box">
+                <span class="q-atomic-label">原子序</span>
+                <strong id="gameAtomicNum" class="q-atomic-num">11</strong>
+              </div>
+              <div class="q-symbol-info">
+                <div class="q-name-row">
+                  <span id="gameNameZh" class="q-name-zh">鈉</span>
+                  <span class="q-sym-pill" id="gameSymbolBig">Na</span>
+                </div>
+                <div class="q-meta-row">
+                  <span id="gamePointHint" class="q-tag q-tag-pts">本題 +15 分</span>
+                  <span id="gameRoundTag" class="q-tag q-tag-round">第 1 輪 · 1/20</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="gameDiagramContainer" class="diagram-wrap"></div>
+
+            <div id="gameOverplaceAlert" class="overplace-alert is-hidden" aria-live="assertive"></div>
+
+            <p class="game-touch-hint">直接點擊圓環加入電子，點擊 <strong>×</strong> 移除（放多電子或放滿再按會中斷連擊，修正答對照加分）</p>
+
+            <div class="diagram-action-bar game-action-bar">
+              <button type="button" id="gameClearBtn" class="btn btn-ghost">↺ 清除重畫</button>
+              <button type="button" id="gameSubmitBtn" class="btn btn-submit">✓ 提交答案</button>
+            </div>
+
+            <div id="gameFeedbackPanel" class="game-feedback is-hidden" aria-live="polite">
+              <div class="fb-main">
+                <div id="gameFbTitle" class="fb-title">✅ 答啱喇！</div>
+                <div id="gameFbDetail" class="fb-detail"></div>
+                <div id="gameFbCompareWrap" class="fb-compare is-hidden">
+                  <div id="gameAnswerMiniSvg" class="fb-mini-svg"></div>
+                  <div class="fb-compare-note">左圖示範正確排佈：<br/>第 2、3、4 層先「上、右、下、左」單放，滿 4 粒再兩兩成對！</div>
+                </div>
+              </div>
+              <button type="button" id="gameNextBtn" class="btn btn-primary fb-next-btn">下一題 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="gameScreen-result" class="result-wrap is-hidden">
+        <div class="card result-card">
+          <div class="result-header">
+            <div id="resHeadline" class="result-headline">⏰ 時間到！挑戰完成！</div>
+            <div id="resStudent" class="result-student-pill">3A 班 · 01 號</div>
+            <div class="result-score-ring">
+              <small>總得分</small>
+              <strong id="resScore">0</strong>
+            </div>
+            <p id="resPraiseText" class="result-praise">繼續加油！</p>
+          </div>
+
+          <div class="result-stats-grid">
+            <div class="res-stat-card">
+              <small>答對 / 總作答</small>
+              <strong id="resCorrect">0 / 0</strong>
+            </div>
+            <div class="res-stat-card">
+              <small>準確率</small>
+              <strong id="resAccuracy">0%</strong>
+            </div>
+            <div class="res-stat-card">
+              <small>最高連擊</small>
+              <strong id="resMaxStreak">0</strong>
+            </div>
+          </div>
+
+          <div id="resUploadStatus" class="upload-status is-loading">⏳ 正在儲存成績…</div>
+
+          <div class="result-actions">
+            <button type="button" id="resGoLbBtn" class="btn btn-accent">🏆 查看排行榜</button>
+            <button type="button" id="resPlayAgainBtn" class="btn btn-primary">🔁 再挑戰一次</button>
+            <button type="button" id="resGoLearnBtn" class="btn btn-soft">📖 返回小教室</button>
+          </div>
+
+          <div class="review-section">
+            <h3 class="review-heading">本局錯題重溫（對照正確電子圖）</h3>
+            <div id="resWrongReview" class="review-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 3：排行榜 -->
+    <section id="panel-leaderboard" class="tab-panel" aria-label="排行榜">
+      <div class="card lb-card">
+        <div class="lb-head-row">
+          <div>
+            <h2 class="lb-title">🏆 龍虎排行榜</h2>
+            <p id="lbSourceNote" class="lb-note"></p>
+          </div>
+          <div class="lb-head-actions">
+            <span id="lbUpdatedText" class="lb-updated"></span>
+            <button type="button" id="lbRefreshBtn" class="btn btn-soft">🔄 重新整理</button>
+            <button type="button" id="demoResetBtn" class="btn btn-ghost is-hidden">重置示範資料</button>
+          </div>
+        </div>
+
+        <div class="lb-tabs" role="tablist" aria-label="選擇排行榜範圍">
+          <button type="button" class="lb-tab-btn is-active" data-lb="ALL">🌟 全級頭 10</button>
+          <button type="button" class="lb-tab-btn" data-lb="3A">3A 頭 10</button>
+          <button type="button" class="lb-tab-btn" data-lb="3B">3B 頭 10</button>
+          <button type="button" class="lb-tab-btn" data-lb="3C">3C 頭 10</button>
+          <button type="button" class="lb-tab-btn" data-lb="3D">3D 頭 10</button>
+        </div>
+
+        <div class="lb-sub-bar">
+          <h3 id="lbCurrentTitle" class="lb-current-title">全級頭 10 名</h3>
+          <span class="lb-rule-note">同分排序：準確率較高 → 答對題數較多 → 較早完成</span>
+        </div>
+
+        <div id="lbLoading" class="lb-loading is-hidden">⏳ 正在讀取最新排行榜…</div>
+        <div id="lbErrorBox" class="lb-error is-hidden"></div>
+
+        <div id="lbTableWrap" class="table-scroll">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th class="col-rank">名次</th>
+                <th class="col-class">班別</th>
+                <th class="col-no">學號</th>
+                <th class="col-score">總分</th>
+                <th class="col-correct">答對 / 總題</th>
+                <th class="col-acc">準確率</th>
+                <th class="col-date">日期時間</th>
+              </tr>
+            </thead>
+            <tbody id="lbTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="lbEmptyState" class="lb-empty is-hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>電子圖小教室 · 化學科互動學習工具（原子序 1–20，頭 20 元素排佈口訣 2, 8, 8, 2）</p>
+  </footer>
+
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box">
+      <h3 id="confirmTitle" class="modal-title">請確認</h3>
+      <p id="confirmMessage" class="modal-message"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirmCancelBtn" class="btn btn-ghost">取消</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-accent">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 加上版本號避免瀏覽器載入舊快取 -->
+  <script src="js/elements.js?v=20261217b"></script>
+  <script src="js/audio.js?v=20261217b"></script>
+  <script src="js/diagram.js?v=20261217b"></script>
+  <script src="js/api.js?v=20261217b"></script>
+  <script src="js/game.js?v=20261217b"></script>
+  <script src="js/app.js?v=20261217b"></script>
+</body>
+</html>
